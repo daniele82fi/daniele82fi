@@ -1,0 +1,62 @@
+<div class="guestbook">
+  <form class="gb-form" (ngSubmit)="submit()">
+    <h3 class="gb-form-title">Leave a message</h3>
+
+    @if (success()) {
+      <div class="gb-alert gb-alert-success">Message sent! Thanks for visiting.</div>
+    }
+    @if (error()) {
+      <div class="gb-alert gb-alert-error">{{ error() }}</div>
+    }
+
+    <div class="gb-field">
+      <label for="gb-name">Name</label>
+      <input
+        id="gb-name"
+        type="text"
+        [(ngModel)]="name"
+        name="name"
+        placeholder="Your name"
+        maxlength="50"
+        required
+      />
+    </div>
+
+    <div class="gb-field">
+      <label for="gb-message">Message</label>
+      <textarea
+        id="gb-message"
+        [(ngModel)]="message"
+        name="message"
+        placeholder="Say something nice..."
+        maxlength="300"
+        rows="3"
+        required
+      ></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="submitting() || !name.trim() || !message.trim()">
+      @if (submitting()) { Sending... } @else { Send Message }
+    </button>
+  </form>
+
+  <div class="gb-messages">
+    @if (loading()) {
+      <div class="gb-loading">
+        <div class="spinner"></div>
+      </div>
+    } @else if (messages().length === 0) {
+      <p class="gb-empty">No messages yet. Be the first!</p>
+    } @else {
+      @for (msg of messages(); track msg.id) {
+        <div class="gb-message-card">
+          <div class="gb-message-header">
+            <span class="gb-message-name">{{ msg.name }}</span>
+            <span class="gb-message-date">{{ msg.created_at | date:'mediumDate' }}</span>
+          </div>
+          <p class="gb-message-text">{{ msg.message }}</p>
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SlicePipe } from '@angular/common';
+import { GuestbookComponent } from './guestbook/guestbook.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SlicePipe],
+  imports: [RouterOutlet, SlicePipe, GuestbookComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
